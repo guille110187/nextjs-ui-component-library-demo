@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9fb;
+  --surface: #f7f9fb;
+  --surface-bright: #f7f9fb;
+  --surface-lowest: #ffffff;
+  --surface-low: #f0f4f7;
+  --surface-container: #e8eff3;
+  --surface-high: #e1e9ee;
+  --surface-highest: #d9e4ea;
+  --surface-variant: #d9e4ea;
+  --border: #a9b4b9;
+  --border-strong: #717c82;
+  --border-soft: rgba(169, 180, 185, 0.24);
+  --foreground: #2a3439;
+  --foreground-muted: #566166;
+  --foreground-subtle: #717c82;
+  --accent: #254ce4;
+  --accent-dim: #0d3ed8;
+  --accent-soft: #dee1ff;
+  --accent-foreground: #f9f6ff;
+  --secondary-surface: #d7e3ff;
+  --secondary-foreground: #43526f;
+  --danger: #9e3f4e;
+  --danger-soft: #ff8b9a;
+  --shadow-soft: 0 12px 40px -12px rgba(42, 52, 57, 0.08);
+  --shadow-card: 0 20px 48px -24px rgba(42, 52, 57, 0.18);
+  --shadow-hero: 0 32px 64px -24px rgba(37, 76, 228, 0.18);
+  --shadow-float: 0 24px 64px -32px rgba(42, 52, 57, 0.22);
+  --gradient-atmospheric: linear-gradient(135deg, #254ce4 0%, #0d3ed8 100%);
+  --gradient-page:
+    radial-gradient(circle at top right, rgba(37, 76, 228, 0.1), transparent 32%),
+    radial-gradient(circle at 20% 18%, rgba(13, 62, 216, 0.08), transparent 26%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-soft: var(--border-soft);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary-surface: var(--secondary-surface);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-body);
+  --font-body: var(--font-body);
+  --font-label: var(--font-body);
+  --font-headline: var(--font-headline);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  background-image: var(--gradient-page);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgba(37, 76, 228, 0.16);
+  color: var(--accent);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+.font-headline {
+  font-family: var(--font-headline), sans-serif;
+}
+
+.atmospheric-gradient {
+  background: var(--gradient-atmospheric);
+}
+
+.surface-panel {
+  background: color-mix(in srgb, white 84%, transparent);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.surface-card {
+  background: var(--surface-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-divider {
+  border-color: var(--border-soft);
+}
